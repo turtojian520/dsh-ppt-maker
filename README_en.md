@@ -16,6 +16,8 @@
 
 ## What it is
 
+A companion **HTML-deck** skill lives at [turtojian520/pre-ppt](https://github.com/turtojian520/pre-ppt) (live demo: https://turtojian520.github.io/pre-ppt/examples/critical-thinking-demo/). This repo is its **PPTX port**.
+
 **Pre-PPT** is a customized fork of [DSH PPT Maker](https://github.com/OMSociety/dsh-ppt-maker). The PPTX engine is preserved; the content method and the taste are replaced.
 
 - **Pre** — source audit, evidence grading, a one-sentence claim, narrative arc, three-direction gate. No slides before `research.md` + `claims.csv`.

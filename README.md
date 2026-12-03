@@ -20,6 +20,8 @@
 
 **Pre-PPT** 是 [DSH PPT Maker](https://github.com/OMSociety/dsh-ppt-maker) 的一个定制分支：**PPTX 引擎原样保留，内容方法与 taste 全部换成作者的标准。**
 
+同方法另有一个 **HTML 演示**版本：[turtojian520/pre-ppt](https://github.com/turtojian520/pre-ppt)（在线示例：https://turtojian520.github.io/pre-ppt/examples/critical-thinking-demo/）。本仓库是它的 **PPTX 移植版**。
+
 它把「做 PPT」拆成两段：
 
 1. **Pre** —— 事实核验、信源审计、证据分级、一句话主张、叙事弧、三方向门。没有 `research.md` + `claims.csv`，不开工做页。
