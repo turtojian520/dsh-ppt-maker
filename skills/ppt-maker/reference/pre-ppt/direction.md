@@ -43,7 +43,7 @@
 
 ## 风格库（12 个方向 · 5 套已内置主题）
 
-> 已内置主题（`deck-base.css` 的 `data-theme`）：`editorial-paper`、`swiss-ikb`、`night-signal`、`blueprint`、`mint-lab`。其余方向在 deck 专属 `<style>` 里用 token 覆盖 + 少量组件样式实现。
+> 本插件内置：`editorial/museum-paper`（默认）、`editorial/obsidian-gold`、`editorial/bordeaux-paper`；另有上游 30 套设计系统在 `skills/ppt-maker/reference/design_system/<族>/<主题>/`，用 `ppt_themes` 查。
 > 灵感来源只作「机制与气质」参考，不拷贝任何来源项目的代码/素材（见 `sources.md`）。
 
 | # | 方向 | 气质与适合 | 字体 | 色彩逻辑 | 招牌手法 |
