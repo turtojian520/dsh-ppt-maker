@@ -230,7 +230,7 @@ function strictCtx(cwdDir: string) {
 }
 
 function reveal(fire: (event: string, ...args: never[]) => void): void {
-  fire('tools/result', { name: 'skill', arguments: { name: 'ppt-maker' } } as never, { isError: false } as never)
+  fire('tools/result', { name: 'skill', arguments: { name: 'pre-ppt' } } as never, { isError: false } as never)
 }
 
 beforeEach(async () => {

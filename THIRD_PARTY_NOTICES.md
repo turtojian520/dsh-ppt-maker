@@ -91,3 +91,10 @@ Python 侧依赖（`python-pptx`、`XlsxWriter`、`skia-pathops`、`uharfbuzz`�
 
 `skills/ppt-maker/` 与 `tests/corpus/` 是本项目的自有内容；语料已脱敏，不含来源机构的专名与真实人名，
 生成与复查办法见 `scripts/desensitize-corpus.mjs`。
+
+
+## 本分支新增内容
+
+- 设计系统 `skills/ppt-maker/reference/design_system/editorial/*`、技能文档 `skills/ppt-maker/reference/pre-ppt/*` 与 README 由 turtojian520 编写，以 MIT 发布。
+- 引擎、工作台与上游技能骨架来自 OMSociety/dsh-ppt-maker（MIT），其版权与许可声明保留在本仓库 `LICENSE` 与上文中。
+- 字体不在本仓库分发；`Noto Serif SC` 为 SIL Open Font License，使用者自行安装/嵌入并承担授权责任。

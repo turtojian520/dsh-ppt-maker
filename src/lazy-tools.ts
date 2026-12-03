@@ -17,8 +17,8 @@
  * 返回的 disposer 连监听器带已注册的工具组一起拆。
  */
 
-/** 触发展开的技能名（与 skills/ppt-maker/SKILL.md frontmatter 一致）。 */
-export const LAZY_SKILL_NAME = 'ppt-maker'
+/** 触发展开的技能名（与 skills/ppt-maker/SKILL.md frontmatter 的 name 一致）。 */
+export const LAZY_SKILL_NAME = 'pre-ppt'
 
 interface LazyCtx {
   on?: (event: string, handler: (...args: never[]) => void) => (() => void) | unknown
@@ -137,7 +137,7 @@ export function armLazyTools(ctx: LazyCtx, registerSuite: () => () => void): () 
     } catch (error) {
       suiteDisposer = undefined
       revealPending = true
-      log(`[dsh-ppt-maker] 懒展开注册失败：${(error as Error).message}（下个轮次重试）`)
+      log(`[dsh-pre-ppt] 懒展开注册失败：${(error as Error).message}（下个轮次重试）`)
     }
   }
 

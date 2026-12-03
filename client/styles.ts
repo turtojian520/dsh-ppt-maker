@@ -9,7 +9,7 @@
  * 注释里**别出现反引号字符**——它会把模板字符串提前闭合，`tsc` 报 TS1005。
  */
 
-export const STYLE_TAG_ID = 'dsh-ppt-maker/panel.css'
+export const STYLE_TAG_ID = 'dsh-pre-ppt/panel.css'
 
 export const CSS = `
 .ppt-root{
@@ -470,7 +470,7 @@ export function ensureStyles(doc: Document = document): () => void {
   const selector = `style[data-plugin-css=${JSON.stringify(STYLE_TAG_ID)}]`
   if (doc.querySelector(selector)) return () => {}
   const tag = doc.createElement('style')
-  tag.dataset.plugin = 'dsh-ppt-maker'
+  tag.dataset.plugin = 'dsh-pre-ppt'
   tag.dataset.pluginCss = STYLE_TAG_ID
   tag.textContent = CSS
   doc.head.appendChild(tag)

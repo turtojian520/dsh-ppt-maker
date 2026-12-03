@@ -212,7 +212,7 @@ function loadBundle(options: LoadOptions = {}) {
 describe('客户端 bundle 形态', () => {
   it('以 __ModuleLoader__.load 注册，且 id 与包名一致', () => {
     const { registration } = loadBundle()
-    expect(registration!.id).toBe('dsh-ppt-maker')
+    expect(registration!.id).toBe('dsh-pre-ppt')
     expect(typeof registration!.factory).toBe('function')
   })
 
@@ -239,7 +239,7 @@ describe('客户端 bundle 形态', () => {
 
   it('导出 name / inject / apply', () => {
     const { exports } = loadBundle()
-    expect(exports.name).toBe('dsh-ppt-maker')
+    expect(exports.name).toBe('dsh-pre-ppt')
     expect([...(exports.inject as string[])]).toEqual(['slots', 'sessions'])
     expect(typeof exports.apply).toBe('function')
   })
@@ -312,7 +312,7 @@ describe('客户端 bundle 形态', () => {
   it('官方席位：注册 tab 类型与两个槽位，openRequest 到达时自动打开面板', async () => {
     const harness = loadBundle({
       fetchImpl: (url) => {
-        if (String(url).startsWith('/ppt-maker/api/state')) {
+        if (String(url).startsWith('/pre-ppt/api/state')) {
           return {
             ok: true,
             cwd: 'C:/ws',
@@ -334,7 +334,7 @@ describe('客户端 bundle 形态', () => {
 
     expect(harness.registeredTabs.length).toBe(1)
     const tab = harness.registeredTabs[0]
-    expect(tab.id).toBe('dsh-ppt-maker')
+    expect(tab.id).toBe('dsh-pre-ppt')
     expect(tab.kind).toBe('ppt')
     expect(tab.priority).toBe('extension')
     expect((tab.title as () => string)()).toBe('PPT 工作台')
@@ -342,7 +342,7 @@ describe('客户端 bundle 形态', () => {
     expect(((tab.guide as Array<{ title: () => string }>)[0].title)()).toMatch(/PPT|工作台/)
 
     const keys = harness.registeredSlots.map((s) => `${s.descriptor.name}#${s.descriptor.key}`)
-    expect(keys).toEqual(['sidebar.right.pane.tab#dsh-ppt-maker', 'sidebar.right.pane.tab.title#dsh-ppt-maker'])
+    expect(keys).toEqual(['sidebar.right.pane.tab#dsh-pre-ppt', 'sidebar.right.pane.tab.title#dsh-pre-ppt'])
     for (const slot of harness.registeredSlots) expect(typeof slot.component).toBe('function')
 
     // 主动再驱动一次轮询，免得测试依赖「微任务与 fetch 的先后」。
@@ -380,7 +380,7 @@ describe('客户端 bundle 形态', () => {
     await flush()
     multi.timers[0]()
     await flush()
-    const polled = multi.fetchCalls.filter((c) => String(c.url).startsWith('/ppt-maker/api/state'))
+    const polled = multi.fetchCalls.filter((c) => String(c.url).startsWith('/pre-ppt/api/state'))
     expect(polled.length, '猜错会话会把别的会话的打开请求算到当前头上：多会话时读不出当前会话就该空转').toBe(0)
   })
 })

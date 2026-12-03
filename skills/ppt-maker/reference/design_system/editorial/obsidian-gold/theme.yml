@@ -1,0 +1,49 @@
+# 深底版本：柔和曜石黑 + 暖象牙 + 古金；适合发布会/夜场/高对比投屏。
+name: Obsidian Gold · Dark Editorial
+colors:
+  background: '#131210'
+  surface: '#1B1916'
+  surfaceAlt: '#24201C'
+  ink: '#F5F1E8'
+  inkSoft: '#E5DFD3'
+  line: '#6E675B'
+  primary: '#EBB956'
+  accent: '#F07D62'
+  gold: '#F2C66D'
+  paper: '#EEE9DF'
+  wine: '#7A1306'
+textStyles:
+  title:
+    fontSize: 48
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $ink
+    bold: true
+  display:
+    fontSize: 96
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $primary
+    bold: true
+  body:
+    fontSize: 24
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $ink
+  label:
+    fontSize: 18
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $primary
+    bold: true
+  caption:
+    fontSize: 18
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $inkSoft
+tableStyles:
+  default:
+    cellStyle:
+      fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+      color: $ink
+    firstRowStyle:
+      bold: true
+      fill: { type: solid, color: $surfaceAlt }
+    bodyStyles:
+      - { fill: { type: solid, color: $background } }
+      - { fill: { type: solid, color: $surface } }

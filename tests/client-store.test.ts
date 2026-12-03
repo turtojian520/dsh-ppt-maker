@@ -18,7 +18,7 @@ const mockApi = vi.hoisted(() => ({
   restoreHistory: vi.fn(),
   uploadMedia: vi.fn(),
   exportPptxToProject: vi.fn(),
-  mediaUrl: vi.fn(() => '/ppt-maker/api/media'),
+  mediaUrl: vi.fn(() => '/pre-ppt/api/media'),
 }))
 vi.mock('../client/api', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../client/api')>()

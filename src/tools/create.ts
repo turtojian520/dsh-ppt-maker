@@ -44,8 +44,13 @@ export function registerCreateTool(ctx: PluginToolCtx): (() => void) | undefined
       try {
         const cwd = resolveSessionCwd(exec, ctx.sessions)
         const size = args.size as [number, number] | undefined
-        const designSystem = (args.designSystem as string | undefined) ?? null
-        const theme = (args.theme as string | undefined) ?? null
+        // Pre-PPT taste defaults: when the caller names neither, start from
+        // editorial/museum-paper. A caller that names only a family keeps the
+        // upstream behaviour (no theme table) so it can choose its own theme.
+        const dsArg = args.designSystem as string | undefined
+        const thArg = args.theme as string | undefined
+        const designSystem = dsArg ?? 'editorial'
+        const theme = thArg ?? (dsArg ? null : 'museum-paper')
         // A theme without a usable theme.yml leaves deck.theme absent rather
         // than half-populated (spec §3: $key refs must resolve or not exist).
         const deckTheme =

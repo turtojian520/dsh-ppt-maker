@@ -1,5 +1,5 @@
 /**
- * Cordis host plugin for dsh-ppt-maker.
+ * Cordis host plugin for dsh-pre-ppt.
  *
  * Two jobs:
  *  1. Register the bundled `skills/ppt-maker` directory as a DSH skill so the
@@ -11,7 +11,7 @@
  *     ctx.tools.register）——经 src/lazy-tools.ts 懒展开：技能被 invoke 前工具不进会话工具表。
  *
  * `inject = ['tools', 'sessions', 'skills', 'webServer', 'connection']`——只声明插件装载
- * 上下文里**保证存在**的服务。`connection` 必须保留：每个 `/ppt-maker/api/*` 请求先经
+ * 上下文里**保证存在**的服务。`connection` 必须保留：每个 `/pre-ppt/api/*` 请求先经
  * `ctx.connection.requestRejection` 做宿主统一访问检查，删掉它会让全部路由失去认证。
  * `llm` / `attachments`（ppt_check 的 opt-in AI 视觉质检用）**不得进 inject**：
  * Cordis 对注入但缺席的服务会把 apply() 无限期挂起且全程静默——实测症状是
@@ -55,7 +55,7 @@ import { registerSvgTool } from './tools/svg.js'
 import { registerThemesTool } from './tools/themes.js'
 import { registerUndoTool } from './tools/undo.js'
 
-export const name = 'dsh-ppt-maker'
+export const name = 'dsh-pre-ppt'
 export const inject = ['tools', 'sessions', 'skills', 'webServer', 'connection']
 export { PACKAGE_ROOT }
 
@@ -176,7 +176,7 @@ function registerRoutes(ctx: ApplyCtx): () => void {
   const disposer = ctx.effect(() => {
     const webServer = ctx.webServer
     if (!webServer || typeof webServer.register !== 'function') {
-      ctx.logger?.warn?.('[dsh-ppt-maker] webServer 不可用，右侧栏面板将无法读写工程')
+      ctx.logger?.warn?.('[dsh-pre-ppt] webServer 不可用，右侧栏面板将无法读写工程')
       return undefined
     }
     const sessions = ctx.sessions
@@ -198,7 +198,7 @@ function registerRoutes(ctx: ApplyCtx): () => void {
             typeof ctx.connection?.requestRejection === 'function'
               ? (req) => ctx.connection!.requestRejection!(req)
               : undefined,
-          log: (message) => ctx.logger?.warn?.(`[dsh-ppt-maker] ${message}`),
+          log: (message) => ctx.logger?.warn?.(`[dsh-pre-ppt] ${message}`),
           core: {
             loadProject,
             editProject,
@@ -218,7 +218,7 @@ function registerRoutes(ctx: ApplyCtx): () => void {
         dispose = webServer.register({ kind: 'prefix', path: routes.API_PREFIX, handler })
       })
       .catch((err: unknown) => {
-        ctx.logger?.warn?.(`[dsh-ppt-maker] webServer 路由注册失败: ${(err as Error).message}`)
+        ctx.logger?.warn?.(`[dsh-pre-ppt] webServer 路由注册失败: ${(err as Error).message}`)
       })
     return () => {
       cancelled = true
@@ -248,7 +248,7 @@ function registerSkill(ctx: ApplyCtx): () => void {
     })
     return typeof off === 'function' ? (off as () => void) : () => {}
   } catch (err) {
-    ctx.logger?.warn?.(`[dsh-ppt-maker] could not register the skill: ${(err as Error).message}`)
+    ctx.logger?.warn?.(`[dsh-pre-ppt] could not register the skill: ${(err as Error).message}`)
     return () => {}
   }
 }
@@ -317,7 +317,7 @@ export function apply(ctx: ApplyCtx): void {
           if (typeof off === 'function') suiteOffs.push(off)
         } catch (err) {
           const label = register.name || 'tool'
-          ctx.logger?.warn?.(`[dsh-ppt-maker] ${label} 注册失败: ${(err as Error).message}`)
+          ctx.logger?.warn?.(`[dsh-pre-ppt] ${label} 注册失败: ${(err as Error).message}`)
           failures.push(`${label}: ${(err as Error).message}`)
         }
       }
@@ -343,7 +343,7 @@ export function apply(ctx: ApplyCtx): void {
       cachedBridge = buildPptMakerBridge(store)
     })
     .catch((err: unknown) => {
-      ctx.logger?.warn?.(`[dsh-ppt-maker] host store 装载失败: ${(err as Error).message}`)
+      ctx.logger?.warn?.(`[dsh-pre-ppt] host store 装载失败: ${(err as Error).message}`)
     })
 
   ctx.effect?.(() => () => {

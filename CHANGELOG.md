@@ -10,6 +10,22 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-12-03
+
+### Pre-PPT fork
+
+- **保留完整 PPTX 引擎**：十二个 `ppt_*` 工具、PPTD 工程、原生图表/表格、177 个预设形状、SVG 页、导入/轻改、字体嵌入、质检门禁与回读校验均沿用上游。
+- **新增作者设计系统**：`editorial/museum-paper`（默认）、`editorial/obsidian-gold`、`editorial/bordeaux-paper`，含 `theme.yml` 与 `design.md`；`ppt_create` 在未指定主题时默认写入 `editorial/museum-paper`。
+- **新增证据优先流程**：Preflight 研究档案、证据分级、主张台账、反方与四问；`brief.md` / `research.md` / `claims.csv` / `story.md` / `direction-approved.md` / `polish-log.md` / `rehearsal.md` gate。
+- **新增去 AI 味与审美规则**：`reference/pre-ppt/taste.md`、`copy.md`、`story.md`、`direction.md`、`qa.md`、`change-control.md`、`preflight.md`。
+- **新增改动安全**：范围合同、留档、回滚、只改约定页、本地/交付同步。
+- **重命名与隔离**：包名 `dsh-pre-ppt`、插件 id `pre-ppt`、技能名 `pre-ppt`、工作台标签「Pre-PPT」、API 前缀 `/pre-ppt/api`、状态目录 `~/.dsh/dsh-pre-ppt`；与上游可独立安装。
+- **文档**：中英文 README 重写；保留上游 MIT 许可与版权声明。
+
+### Changed
+
+- Forked from `dsh-ppt-maker` 2.1.0 (MIT). Engine behaviour is unchanged; branding, skill content, default design systems and docs are fork-specific.
+
 ## [Unreleased]
 
 ### 变更

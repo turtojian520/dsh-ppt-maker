@@ -1,0 +1,49 @@
+# 高光版本：暗酒红 + 暖白 + 古金；适合一个强主张的短 deck，整份不要超过 10 页。
+name: Bordeaux Paper · Dramatic Editorial
+colors:
+  background: '#23100E'
+  surface: '#2D1512'
+  surfaceAlt: '#381B17'
+  ink: '#F7F3EB'
+  inkSoft: '#EADFCD'
+  line: '#8C5A4C'
+  primary: '#F0C265'
+  accent: '#F5CC78'
+  gold: '#F5CC78'
+  coral: '#F07D62'
+  paper: '#EEE9DF'
+textStyles:
+  title:
+    fontSize: 48
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $ink
+    bold: true
+  display:
+    fontSize: 96
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $primary
+    bold: true
+  body:
+    fontSize: 24
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $ink
+  label:
+    fontSize: 18
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $primary
+    bold: true
+  caption:
+    fontSize: 18
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $inkSoft
+tableStyles:
+  default:
+    cellStyle:
+      fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+      color: $ink
+    firstRowStyle:
+      bold: true
+      fill: { type: solid, color: $surfaceAlt }
+    bodyStyles:
+      - { fill: { type: solid, color: $background } }
+      - { fill: { type: solid, color: $surface } }

@@ -1,5 +1,5 @@
 /**
- * 客户端与宿主的接口层：全部走 `/ppt-maker/api/*`（同源 fetch）。
+ * 客户端与宿主的接口层：全部走 `/pre-ppt/api/*`（同源 fetch）。
  *
  * 对齐 task-2 的宿主路由（plugin/host/routes.mjs）实回包形状：
  *   GET  /state       → {projects[{key,dir}], activeKey, openRequests[], manifest?{…, canUndo, canRedo}, manifestError?, cwd}
@@ -142,7 +142,7 @@ export interface OpenApplication {
   icon: string | null
 }
 
-const PREFIX = '/ppt-maker/api'
+const PREFIX = '/pre-ppt/api'
 
 /** 普通请求的等待上限：宿主卡住时让面板退出「正在保存」，草稿留在本地可重试。 */
 export const REQUEST_TIMEOUT_MS = 30_000

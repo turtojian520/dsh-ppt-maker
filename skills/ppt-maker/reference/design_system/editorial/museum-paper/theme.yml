@@ -1,0 +1,56 @@
+# 由 design.md（PART B）提炼。16:9（1920×1080）舞台字号；正文 24px 是投影底线。
+name: Museum Paper · Editorial Critical Thinking
+colors:
+  background: '#EEE9DF'   # 博物馆档案纸色：满铺，替代纯白
+  surface: '#F7F4ED'      # 卡片/浅面板，比纸面亮半档
+  surfaceAlt: '#E4DFD4'   # 次级纸色：alt 页/表头/交替行
+  ink: '#110E0B'          # 深浓墨：正文与标题（>14:1）
+  inkSoft: '#1F1A14'      # 次要文字（仍 >11:1，不用淡灰）
+  line: '#1C1813'         # 结构线/边框
+  primary: '#7A1306'      # 深朱砂：关键拐点/红线/章节 kicker
+  accent: '#663C02'       # 古金（纸面上可读的深金）
+  gold: '#EBB956'         # 深底上的古金
+  dark: '#131210'         # 深色画布（inv）
+  ivory: '#F5F1E8'        # 深底上的暖象牙白
+  bordeaux: '#23100E'     # hot 页的暗酒红
+  coral: '#F07D62'        # 深底上的暖珊瑚警示
+textStyles:
+  title:
+    fontSize: 48
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $ink
+    bold: true
+  display:
+    fontSize: 96
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $ink
+    bold: true
+  body:
+    fontSize: 24
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $ink
+  bodyStrong:
+    fontSize: 24
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $ink
+    bold: true
+  label:
+    fontSize: 18
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $primary
+    bold: true
+  caption:
+    fontSize: 18
+    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    color: $inkSoft
+tableStyles:
+  default:
+    cellStyle:
+      fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+      color: $ink
+    firstRowStyle:
+      bold: true
+      fill: { type: solid, color: $surfaceAlt }
+    bodyStyles:
+      - { fill: { type: solid, color: $background } }
+      - { fill: { type: solid, color: $surface } }

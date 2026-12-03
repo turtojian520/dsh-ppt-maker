@@ -1,7 +1,7 @@
-# DSH bundle layer: mount the host plugin that registers the bundled ppt-maker skill
+# DSH bundle layer: mount the host plugin that registers the bundled pre-ppt skill
 # and its twelve ppt_* tools (create / themes / edit / undo / redo / svg /
 # render / check / export / import / open / patch; registry in src/index.ts).
 
 - insert:
-    - id: ppt-maker
-      name: dsh-ppt-maker
+    - id: pre-ppt
+      name: dsh-pre-ppt

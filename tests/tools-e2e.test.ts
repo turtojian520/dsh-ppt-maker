@@ -65,7 +65,7 @@ function makeCtx(cwdDir: string) {
 
 /** 模拟宿主广播：技能 invoke 成功的 tools/result → 触发懒展开。 */
 function revealTools(fire: (event: string, ...args: never[]) => void): void {
-  fire('tools/result', { name: 'skill', arguments: { name: 'ppt-maker' } } as never, { isError: false } as never)
+  fire('tools/result', { name: 'skill', arguments: { name: 'pre-ppt' } } as never, { isError: false } as never)
 }
 
 const exec = { agent: { session: { id: 's-e2e' } } }
@@ -104,7 +104,7 @@ describe('宿主入口', () => {
     expect(inject).toEqual(['tools', 'sessions', 'skills', 'webServer', 'connection'])
     expect(inject).not.toContain('llm')
     expect(inject).not.toContain('attachments')
-    expect(pluginName).toBe('dsh-ppt-maker')
+    expect(pluginName).toBe('dsh-pre-ppt')
   })
 
   it('webServer 路由使用 connection.requestRejection 做统一访问检查', async () => {
@@ -125,7 +125,7 @@ describe('宿主入口', () => {
 
     const req = {
       method: 'GET',
-      url: '/ppt-maker/api/state?sessionId=s-e2e',
+      url: '/pre-ppt/api/state?sessionId=s-e2e',
       headers: { host: '127.0.0.1:17507' },
       on: vi.fn(),
     }
@@ -155,7 +155,7 @@ describe('宿主入口', () => {
     const mk = () => ({
       req: {
         method: 'GET',
-        url: '/ppt-maker/api/state?sessionId=s-e2e',
+        url: '/pre-ppt/api/state?sessionId=s-e2e',
         headers: { host: '127.0.0.1:17507' },
         on: vi.fn(),
       },
@@ -193,18 +193,18 @@ describe('宿主入口', () => {
     expect(defs.size).toBe(12)
   })
 
-  it('apply 常驻只注册 1 个技能；invoke ppt-maker 技能成功后懒展开 12 个工具', () => {
+  it('apply 常驻只注册 1 个技能；invoke pre-ppt 技能成功后懒展开 12 个工具', () => {
     const { ctx, skillDefs, fire } = makeCtx(cwd)
     apply(ctx)
     expect(skillDefs).toHaveLength(1)
-    expect((skillDefs[0] as { name?: string }).name).toBe('ppt-maker')
+    expect((skillDefs[0] as { name?: string }).name).toBe('pre-ppt')
     // 懒展开：技能未 invoke 时工具不进表
     expect(defs.size).toBe(0)
     // 别的技能被 invoke 不触发
     fire('tools/result', { name: 'skill', arguments: { name: 'fishpai' } } as never, { isError: false } as never)
     expect(defs.size).toBe(0)
     // 技能 invoke 失败不触发
-    fire('tools/result', { name: 'skill', arguments: { name: 'ppt-maker' } } as never, { isError: true } as never)
+    fire('tools/result', { name: 'skill', arguments: { name: 'pre-ppt' } } as never, { isError: true } as never)
     expect(defs.size).toBe(0)
     // 成功 invoke → 整组进场（幂等：再触发不重复注册）
     revealTools(fire)

@@ -1,5 +1,5 @@
 /**
- * Cordis host plugin entry for dsh-ppt-maker — a thin shell.
+ * Cordis host plugin entry for dsh-pre-ppt — a thin shell.
  *
  * The plugin body lives in `src/` and ships as the built single-file ESM bundle
  * `lib/index.js`, which is committed (DSH installs packages without building
