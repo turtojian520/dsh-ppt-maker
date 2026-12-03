@@ -44,6 +44,9 @@ The upstream 30 design systems remain available; they are simply not the default
 This branch is not published to npm yet. Stop DSH first, then use the GitHub branch or a local checkout.
 
 ```bash
+# the fork's default branch is pre-ppt-dsh
+dsh plugin --profile <profile> add "github:turtojian520/dsh-ppt-maker"
+# or pin the branch explicitly
 dsh plugin --profile <profile> add "github:turtojian520/dsh-ppt-maker#pre-ppt-dsh"
 ```
 

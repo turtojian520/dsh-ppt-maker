@@ -50,6 +50,9 @@
 **方式 A：GitHub 分支**
 
 ```bash
+# 本 fork 的默认分支已切到 pre-ppt-dsh
+dsh plugin --profile <profile> add "github:turtojian520/dsh-ppt-maker"
+# 或显式指定分支
 dsh plugin --profile <profile> add "github:turtojian520/dsh-ppt-maker#pre-ppt-dsh"
 ```
 
