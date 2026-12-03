@@ -51,15 +51,15 @@
 
 ```yaml
 # theme.yml 的 textStyles（PPTX 只认真实字体名与 bold）
-title:   { fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }, bold: true }
-body:    { fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC } }
-label:   { fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }, bold: true }
+title:   { fontFamily: { latin: Georgia, ea: Songti SC }, bold: true }
+body:    { fontFamily: { latin: Georgia, ea: Songti SC } }
+label:   { fontFamily: { latin: Georgia, ea: Songti SC }, bold: true }
 ```
 
 - **页面正文与标题同族衬线**，形成「印刷品」的统一气质；需要极强现代感时才换无衬线，且全篇统一。
 - 英文元数据（日期、图注、编号）可用等宽，但中文正文不要用等宽。
 - 字重：标题 900；正文 700；标签 700–800。中文细体在投影仪上会「消失」，不要用 300/400 做正文。
-- PPTX 里用 `bold: true` 与真实字重（Noto Serif SC 700/900）；没有字重轴时用轮廓加粗会显脏，不要用 `text.outline` 假装加粗。
+- PPTX 里用 `bold: true` 与真实字重（Songti SC 700/900）；没有字重轴时用轮廓加粗会显脏，不要用 `text.outline` 假装加粗。
 - 字距：大标题 `letterSpacing: -0.5 ~ -1`（pt）；正文 `0`；标签 `0.5–1`（pt）。
 
 **高密度字阶（1920×1080，作者项目实测）**：

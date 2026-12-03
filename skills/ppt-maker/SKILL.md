@@ -233,7 +233,7 @@ SVG 画布用 deck 尺寸（同比例 `viewBox`），字体用 deck 声明过的
 
 导出时自动把实际用到的字体嵌入 `.pptx`。`deck.pptd` 的 `export.fontEmbed` 三档：`subset`（默认，只嵌用到的字符）、`full`（整字体嵌入）、`off`。字体文件放工程 `assets/fonts/`。
 
-嵌入受字体许可约束：禁止嵌入的字体会被跳过并警告，`ppt_check` 会提前列出每款字体的判定和替代建议。内置设计系统推荐 `Noto Serif SC`（回退 Source Han Serif SC / Songti SC / SimSun）；没装字体时先把字体文件放进 `assets/fonts/`，或改用系统已有宋体，并在交付时说明回退。
+嵌入受字体许可约束：禁止嵌入的字体会被跳过并警告，`ppt_check` 会提前列出每款字体的判定和替代建议。内置设计系统推荐 `Songti SC`（macOS；Windows 用 `SimSun`；装了思源宋体可换 `思源宋体 CN`）；没装字体时先把字体文件放进 `assets/fonts/`，或改用系统已有宋体，并在交付时说明回退。
 
 ## 八、动画与备注
 

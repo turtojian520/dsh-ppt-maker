@@ -15,31 +15,33 @@ colors:
 textStyles:
   title:
     fontSize: 48
-    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    fontFamily: { latin: Georgia, ea: Songti SC }
     color: $ink
     bold: true
   display:
     fontSize: 96
-    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    fontFamily: { latin: Georgia, ea: Songti SC }
     color: $primary
     bold: true
   body:
     fontSize: 24
-    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    fontFamily: { latin: Georgia, ea: Songti SC }
+    bold: true
     color: $ink
   label:
     fontSize: 18
-    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    fontFamily: { latin: Georgia, ea: Songti SC }
     color: $primary
     bold: true
   caption:
     fontSize: 18
-    fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+    fontFamily: { latin: Georgia, ea: Songti SC }
+    bold: true
     color: $inkSoft
 tableStyles:
   default:
     cellStyle:
-      fontFamily: { latin: Noto Serif SC, ea: Noto Serif SC }
+      fontFamily: { latin: Georgia, ea: Songti SC }
       color: $ink
     firstRowStyle:
       bold: true
